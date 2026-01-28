@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pantoja's Store Inventory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Pantoja's Store</h1>
+            <div class="header-info">
+                <div class="info-item">
+                    <span class="label">Total Products:</span>
+                    <span id="total-products" class="value">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">System Status:</span>
+                    <span class="value status-online">Online</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="add-stock-section">
+            <h2>Add New Stock</h2>
+            <form id="add-stock-form" class="add-stock-form">
+                <div class="form-group">
+                    <label for="product-name">Product Name</label>
+                    <input type="text" id="product-name" placeholder="e.g. Red Apples" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Produce">Produce</option>
+                        <option value="Meat & Poultry">Meat & Poultry</option>
+                        <option value="Grains & Rice">Grains & Rice</option>
+                        <option value="Canned Goods">Canned Goods</option>
+                        <option value="Condiments">Condiments</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Snacks">Snacks</option>
+                        <option value="Toiletries">Toiletries</option>
+                        <option value="Cleaning Supplies">Cleaning Supplies</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" placeholder="0" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="price">Price (₱)</label>
+                    <input type="number" id="price" placeholder="0.00" min="0" step="0.01" required>
+                </div>
+                <button type="submit" class="btn btn-add"><span class="btn-text">Add to Inventory</span><span class="btn-icon">🛒</span></button>
+            </form>
+        </section>
+
+        <section class="inventory-section">
+            <h2>Current Inventory</h2>
+            <div class="filter-controls">
+                <div class="search-container">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search products by name...">
+                </div>
+                <div class="category-filter-container">
+                    <label for="category-filter">Filter by Category:</label>
+                    <select id="category-filter" class="category-filter">
+                        <option value="">All Categories</option>
+                        <option value="Produce">Produce</option>
+                        <option value="Meat & Poultry">Meat & Poultry</option>
+                        <option value="Grains & Rice">Grains & Rice</option>
+                        <option value="Canned Goods">Canned Goods</option>
+                        <option value="Condiments">Condiments</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Snacks">Snacks</option>
+                        <option value="Toiletries">Toiletries</option>
+                        <option value="Cleaning Supplies">Cleaning Supplies</option>
+                    </select>
+                </div>
+            </div>
+            <table class="inventory-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Stock Control</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="inventory-tbody">
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
